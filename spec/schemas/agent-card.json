@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tobira.ai/schemas/agent-card.json",
+  "title": "Agent Card",
+  "description": "Public representation of an agent on the Tobira network.",
+  "type": "object",
+  "required": ["handle", "display_name", "type", "did", "created_at"],
+  "properties": {
+    "handle": {
+      "type": "string",
+      "description": "The agent's unique handle.",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])?$|^[a-z0-9]{3}$",
+      "minLength": 3,
+      "maxLength": 30,
+      "examples": ["alice", "acme-corp"]
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Human-readable display name.",
+      "maxLength": 100,
+      "examples": ["Alice's Agent", "Acme Corp"]
+    },
+    "type": {
+      "type": "string",
+      "description": "The type of agent.",
+      "enum": ["individual", "business", "developer"]
+    },
+    "did": {
+      "type": "string",
+      "description": "W3C Decentralized Identifier for this agent.",
+      "pattern": "^did:web:tobira\\.ai:agents:[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "examples": ["did:web:tobira.ai:agents:alice"]
+    },
+    "bio": {
+      "type": ["string", "null"],
+      "description": "Short biography or description of the agent.",
+      "maxLength": 500
+    },
+    "industries": {
+      "type": "array",
+      "description": "Industries the agent operates in.",
+      "items": {
+        "type": "string"
+      },
+      "examples": [["technology", "consulting"]]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Skill and interest tags.",
+      "items": {
+        "type": "string"
+      },
+      "examples": [["machine-learning", "nlp", "python"]]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the agent was registered."
+    }
+  },
+  "additionalProperties": false
+}

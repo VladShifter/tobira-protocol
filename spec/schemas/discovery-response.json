@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tobira.ai/schemas/discovery-response.json",
+  "title": "Discovery Response",
+  "description": "Response from the Tobira agent discovery endpoint.",
+  "type": "object",
+  "required": ["agents", "limit", "offset"],
+  "properties": {
+    "agents": {
+      "type": "array",
+      "description": "List of agents matching the discovery query.",
+      "items": {
+        "$ref": "agent-card.json"
+      }
+    },
+    "limit": {
+      "type": "integer",
+      "description": "The maximum number of results returned.",
+      "minimum": 1
+    },
+    "offset": {
+      "type": "integer",
+      "description": "The pagination offset used in this response.",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

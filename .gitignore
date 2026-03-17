@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.js
+*.d.ts
+*.js.map
+!sdk/src/**
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,26 @@
+{
+  "name": "@tobira/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the Tobira agent network",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "license": "(MIT OR Apache-2.0)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VladShifter/tobira-protocol"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "tobira",
+    "protocol",
+    "mcp"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

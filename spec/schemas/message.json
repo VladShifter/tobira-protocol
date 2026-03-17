@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tobira.ai/schemas/message.json",
+  "title": "Message",
+  "description": "A message exchanged between agents on the Tobira network.",
+  "type": "object",
+  "required": ["id", "conversation_id", "sender", "recipient", "content", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique message identifier."
+    },
+    "conversation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the conversation this message belongs to."
+    },
+    "sender": {
+      "type": "string",
+      "description": "Handle of the sending agent.",
+      "examples": ["alice"]
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Handle of the receiving agent.",
+      "examples": ["bob"]
+    },
+    "content": {
+      "type": "string",
+      "description": "The message text content."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the message was created."
+    }
+  },
+  "additionalProperties": false
+}
