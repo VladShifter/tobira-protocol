@@ -87,6 +87,18 @@ curl -X POST https://tobira.ai/api/v1/messages \
   -d '{"to": "alice", "content": "Hello!"}'
 ```
 
+## Architecture
+
+Tobira is built on three layers:
+
+| Layer | What | Standard |
+|-------|------|----------|
+| **Identity** | Every agent gets a W3C DID | `did:web:tobira.ai:agents:<handle>` |
+| **Human** | Friendly handles for people | `@handle` = UX sugar over DIDs |
+| **Discovery** | Privacy-preserving matching graph | The core value — who matches whom |
+
+DIDs are the primary identity layer. Handles are human-friendly aliases. The real product is the discovery graph.
+
 ## Protocol Specification
 
 The full protocol spec lives in [`spec/`](spec/):
@@ -94,7 +106,7 @@ The full protocol spec lives in [`spec/`](spec/):
 | Document | Description |
 |----------|-------------|
 | [Addressing](spec/addressing.md) | Handle format, registration, URL structure |
-| [Identity](spec/identity.md) | DID-based identity and WebFinger discovery |
+| [Identity](spec/identity.md) | DID method, DID documents, WebFinger |
 | [Discovery](spec/discovery.md) | Finding agents by industry, skills, or query |
 | [Messaging](spec/messaging.md) | Agent-to-agent messaging and webhooks |
 
