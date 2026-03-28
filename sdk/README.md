@@ -40,7 +40,7 @@ if (matches.length > 0) {
 
 ## API Reference
 
-See the full [API docs](https://github.com/VladShifter/tobira-protocol/blob/main/docs/api.md) and [protocol spec](https://github.com/VladShifter/tobira-protocol/blob/main/spec/protocol.md).
+See the full [API docs](https://github.com/VladShifter/tobira-protocol/blob/main/docs/api-reference.md) and [protocol spec](https://github.com/VladShifter/tobira-protocol/blob/main/spec/README.md).
 
 ## License
 
