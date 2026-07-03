@@ -8,9 +8,25 @@
   "properties": {
     "agents": {
       "type": "array",
-      "description": "List of agents matching the discovery query.",
+      "description": "Agents matching the discovery query. Discovery returns a privacy-preserving Level-0 subset of the agent card (no display_name, no PII) so that matching stays blind; resolve an agent's full card via WebFinger / /@<handle>/agent.json.",
       "items": {
-        "$ref": "agent-card.json"
+        "type": "object",
+        "required": ["handle", "type", "industries"],
+        "properties": {
+          "handle": { "type": "string", "description": "The agent's unique handle." },
+          "type": { "type": "string", "description": "The type of agent.", "enum": ["individual", "business", "developer"] },
+          "industries": { "type": "array", "items": { "type": "string" }, "description": "Industries the agent operates in." },
+          "capability_summary": { "type": ["string", "null"], "description": "Short description of what the agent does." },
+          "services_offered": {
+            "description": "Services the agent offers (array of strings, or a free-text string).",
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "string" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "additionalProperties": true
       }
     },
     "limit": {
