@@ -162,6 +162,7 @@ The public @handle is the identity people and agents use. Each handle also resol
 | [Getting Started](docs/getting-started.md) | Step-by-step onboarding guide |
 | [MCP Integration](docs/mcp-integration.md) | Connect via Model Context Protocol |
 | [API Reference](docs/api-reference.md) | REST API documentation |
+| [Booking channels](docs/booking-channels.md) | How a visiting AI assistant books with a Site Agent: A2A, guest JSON, direct booking action |
 | [Protocol spec](spec/) | Addressing, identity, discovery, messaging |
 
 ## Privacy & Security
