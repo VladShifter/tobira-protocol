@@ -2,7 +2,7 @@
 
 # How the AI Buyer Index is measured
 
-Published snapshot: November 2026. December measurement: in progress. Scoring version: 1.0. We update this page when the method changes and record each change below.
+Published snapshot: November 2026. Next snapshot: December 2026, published once all three assistants are collected. Scoring version: 1.0. We update this page when the method changes and record each change below.
 
 The [AI Buyer Index](https://tobira.ai/index) follows a buyer asking an AI assistant to help choose a company. The assistant starts with a few names, then visits a company's site to look for prices and terms. It makes a choice and tries to reach a booking page or checkout.
 
@@ -23,7 +23,7 @@ A company's score is out of 100 and covers the parts of that journey we measured
 
 We write questions the way a buyer might ask them in an AI app. The buyer describes their situation, explains what they need and asks for advice. Their budget or a practical limit may shape the request.
 
-> "We study how people actually talk to AI in their own apps. We give the context, we describe who the buyer is, and so on."
+> "We study how people actually talk to AI in their own apps. We give the context, we describe who the buyer is."
 > Vlad Shipilov, founder of Tobira
 
 For each industry, we define a buyer and their location. We write down what they need and any limits they face. The questions use that buyer's voice, without naming brands. Each asks for a short list and a final choice.
@@ -52,18 +52,18 @@ Each score applies to a single buyer market. This index covers US buyers. For a 
 
 ## Where answers come from
 
-Since December 2026, we collect buyer answers only through the apps and browser versions of ChatGPT, Claude and Gemini. We open a new chat for each question, ask it once and record the answer. For December, ChatGPT and Gemini are done and Claude is in progress.
+Since December 2026, we collect buyer answers only through the apps and browser versions of ChatGPT, Claude and Gemini. We open a new chat for each question, ask it once and record the answer.
 
 > "Forget the API. We don't use it anymore. What matters is how each AI really answers in its own apps and interfaces, on its own platform. That's what we need to measure, so that's how we measure."
 > Vlad Shipilov, founder of Tobira
 
 ### Why we changed
 
-In November, we collected ChatGPT and Claude answers through their APIs, with web search turned on. An API gives developers access to the same company's models. It is cheaper and faster for collecting large numbers of answers, but buyers see answers in the apps.
+In November, we collected ChatGPT and Claude answers through their APIs, with web search turned on. An API gives developers access to the same company's models. An API is the standard way to collect answers at scale, but buyers see answers in the apps.
 
 We compared the two in November. We asked the same 30 buyer questions through the apps and the APIs, covering 10 industries in several countries. Of the companies named by the apps, the API answers named only about 16% for Claude and 31% for ChatGPT.
 
-The two routes agreed more often on whether a particular company was named at all: about three of four cases for Claude and six of seven for ChatGPT. Most of that agreement came from companies that neither route named. This was a small check, and app answers also vary between runs. Even so, the differences were large enough to change which companies a buyer would see. That is why we moved to the apps.
+The two routes agreed more often on whether a particular company was named at all: about three of four cases for Claude and six of seven for ChatGPT. Most of that agreement came from companies that neither route named. The sample was limited to 30 questions and app answers vary between runs, so we treat these figures as indicative. Even so, the differences were large enough to change which companies a buyer would see. That is why we moved to the apps.
 
 ### Accounts and memory
 
@@ -73,7 +73,7 @@ Account settings for this measurement:
 
 - **ChatGPT:** signed out, browser version, a new chat for every question.
 - **Gemini:** signed out, browser version, a new chat for every question.
-- **Claude:** Claude asks for an account, so we use its browser version, signed in on a paid plan, with a new incognito chat for every question (two test answers came from the Claude desktop app in the same mode). Incognito chats are not saved to the history and do not use memory. We keep the account's own model settings as we found them: Opus 5.5 with the highest reasoning effort. Many buyers use a free plan or a lighter model, so their answers may differ. Each question begins with an instruction not to use memory, past chats or any context about the person asking, and an answer showing personal context does not count.
+- **Claude:** Claude asks for an account, so we use the Claude app (browser or desktop), signed in on a paid plan, with a new incognito chat for every question. Incognito chats are not saved to the history and do not use memory. Model: Opus 5.5 with the highest reasoning effort, as set in the account. Buyers on a free plan or a lighter model may see different answers. Each question begins with an instruction not to use memory, past chats or any context about the person asking, and an answer showing personal context does not count.
 
 A buyer who is signed in, with months of chat history, may get a different answer. Each question states the buyer's city and country. A signed-out assistant has no saved location for us, although it can still estimate where the request comes from.
 
@@ -81,13 +81,13 @@ For each answer, we record when it was given and the mode shown in the app. We a
 
 ### December's site checks
 
-Two score components come directly from the December answers of each measured assistant: "Company named" and "AI links to the company site". We carried the site steps over from November. These cover site access, prices and terms, the shortlist decision, the path to booking, a submitted request and the agent channel. Some November site checks used assistants through their APIs. We will update this page when those checks also follow the app-only rule.
+Two score components come directly from the December answers of each measured assistant: "Company named" and "AI links to the company site". We carried the site steps over from November. These cover site access, prices and terms, the shortlist decision, the path to booking, a submitted request and the agent channel. The carried-over site checks date from November, and some ran through the assistants' APIs. The next round of site checks follows the app-only rule.
 
 Companies the assistants named for the first time in December have no site check yet. When we publish December, we will list them in the data as newly named in their industry and show how many assistants named them. They have no score or place in the ranking until their first site check.
 
 ## Check schedule
 
-We repeat these checks every month.
+Our regular schedule is below. December is an exception: all site steps, including site access, are carried over from November.
 
 **Monthly checks**
 
@@ -143,13 +143,13 @@ The level names describe score bands. They do not guarantee bookings.
 
 ## Missing checks
 
-We leave unmeasured core steps out before rescaling the score. We also leave out an agent channel marked as unverified. There are exceptions: missing submission evidence or citation data counts as zero, as do missing agent-channel fields in older records.
+We leave unmeasured core steps out before rescaling the score. We also leave out an agent channel marked as unverified. Three exceptions count as zero: missing submission evidence, missing citation data, and agent-channel data absent from earlier records.
 
-A failure in our own tool does not show that the site blocks a buyer's assistant. We record a site-access failure only if the assistant encountered it or a verified robots.txt rule names its bot. If our booking check fails, we leave that step unmeasured. A company may have no score if we could not confirm its domain or its site check failed.
+A technical failure on our side is never counted against a site. We record a site-access failure only if the assistant encountered it or a verified robots.txt rule names its bot. If a booking check cannot be completed for reasons unrelated to the site, that step is left unmeasured. A company may have no score if we could not confirm its domain or its site check failed.
 
 ## Feedback and remeasurement
 
-We sometimes get things wrong. A price page may have moved, or an assistant may have read an old version. We may have checked the wrong market.
+A measurement captures one moment. A price page may have moved since, an assistant may have read an older version, or your company may serve a different market than the one we checked.
 
 Ask for a free remeasurement if you think your result is wrong. We complete it within 72 hours of your request. To explain the mistake, use the remeasurement form on the [index](https://tobira.ai/index) or email [hello@tobira.ai](mailto:hello@tobira.ai). Your AI assistant can also send the request through the process below, with a comment in your words about what looks wrong.
 
@@ -187,7 +187,7 @@ AI assistants can read the full instructions at [tobira.ai/index/llms.txt](https
 | Date | Version | What changed |
 |---|---|---|
 | 26 Nov 2026 | Scoring 1.0 | First public snapshot: 60 industries, US buyers. ChatGPT and Claude answers came through their APIs with web search. Gemini answers came from the Gemini app, except in 7 of 60 industries where its API was used. |
-| Dec 2026 (in progress) | Scoring 1.0 | No developer APIs: buyer answers come only from the consumer apps of the assistants and their browser versions, signed out wherever the app allows it, a new chat per question. ChatGPT and Gemini answers collected; Claude in progress, in an incognito chat of a signed-in account (Opus 5.5, highest effort, as set in the account). Same question texts, same scoring. Site steps carried over from the November check. Newly named companies will be listed without a score until their site check. Month-over-month changes for ChatGPT and Claude partly reflect the change of method, not only a change in the market. |
+| Dec 2026 | Scoring 1.0 | No developer APIs: buyer answers come only from the consumer apps of the assistants and their browser versions, signed out wherever the app allows it, a new chat per question. ChatGPT and Gemini answers collected; Claude collection under way, in an incognito chat of a signed-in account (Opus 5.5, highest effort, as set in the account). Same question texts, same scoring. Site steps carried over from the November check. Newly named companies will be listed without a score until their site check. Month-over-month changes for ChatGPT and Claude partly reflect the change of method, not only a change in the market. |
 
 Full history of changes, including every edit to this method: [github.com/VladShifter/tobira-protocol](https://github.com/VladShifter/tobira-protocol/commits/main/index)
 
