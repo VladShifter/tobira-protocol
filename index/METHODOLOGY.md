@@ -73,7 +73,7 @@ Account settings for this measurement:
 
 - **ChatGPT:** signed out, browser version, a new chat for every question.
 - **Gemini:** signed out, browser version, a new chat for every question.
-- **Claude:** Claude asks for an account, so we use its browser version, signed in on a paid plan, with a new incognito chat for every question (two test answers came from the Claude desktop app in the same mode). Incognito chats are not saved to the history and do not use memory. We keep the account's own model settings as we found them: Opus 5.5 with the highest reasoning effort. Many buyers use a free plan or a lighter model, so their answers may differ. Each question began with an instruction not to use memory, past chats or any context about the person asking, and an answer showing personal context does not count.
+- **Claude:** Claude asks for an account, so we use its browser version, signed in on a paid plan, with a new incognito chat for every question (two test answers came from the Claude desktop app in the same mode). Incognito chats are not saved to the history and do not use memory. We keep the account's own model settings as we found them: Opus 5.5 with the highest reasoning effort. Many buyers use a free plan or a lighter model, so their answers may differ. Each question begins with an instruction not to use memory, past chats or any context about the person asking, and an answer showing personal context does not count.
 
 A buyer who is signed in, with months of chat history, may get a different answer. Each question states the buyer's city and country. A signed-out assistant has no saved location for us, although it can still estimate where the request comes from.
 
@@ -97,7 +97,7 @@ We repeat these checks every month.
 
 In scoring version 1.0, only site access earns points from the third group. The other signals do not earn points.
 
-**Proposed less frequent checks: once a quarter, or when a company asks**
+**Less frequent checks: once a quarter, or when a company asks**
 
 - **Booking or payment.** Have an assistant follow the path to the booking calendar or checkout, stopping before anything is booked or paid.
 - **Test requests.** Where a site accepts requests, send one clearly labeled as a test from Tobira and ask for a reply. A reply helps us check whether a request sent through an AI reached the company and was taken seriously.
